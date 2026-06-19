@@ -1,12 +1,11 @@
 set -euo pipefail
 
-# Disable Git-Bash path mangling (harmless on Linux)
+# Disable Git-Bash path mangling 
 export MSYS_NO_PATHCONV=1
 export MSYS2_ARG_CONV_EXCL='*'
 
 # Locate the AWS CLI executable – use Windows absolute path to avoid mangling
 if command -v where &>/dev/null; then
-    # Windows: "where" gives us C:\Users\...\aws, safe from mangling
     AWS_EXE=$(where aws 2>/dev/null | head -1)
 else
     AWS_EXE="aws"
@@ -21,7 +20,7 @@ export AWS_SECRET_ACCESS_KEY=test
 export AWS_DEFAULT_REGION=us-east-1
 export MINISTACK_ENDPOINT=http://localhost:4566
 
-# Now build the AWS command string with the safe executable
+
 AWS="$AWS_EXE --endpoint-url=${MINISTACK_ENDPOINT}"
 
 echo "==> Creating S3 bucket and DynamoDB tables"
@@ -89,7 +88,7 @@ echo "==> Deploying sentiment-analysis Lambda"
   pip install -r requirements.txt -t package --platform manylinux2014_x86_64 --only-binary=:all:
   rm -rf package/regex package/regex*.dist-info
   cp handler.py package/
-  # NLTK data already inside the zip (copy nltk_data from preprocess or re‑prepare)
+
   cp -r ../preprocess/nltk_data package/
   cd package && zip -r ../lambda.zip . > /dev/null
 )

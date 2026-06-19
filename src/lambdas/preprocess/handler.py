@@ -5,7 +5,6 @@ import boto3
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
 
-# Ensure NLTK finds the included data
 import nltk
 nltk.data.path.append(os.path.join(os.path.dirname(__file__), 'nltk_data'))
 
@@ -45,7 +44,7 @@ def iter_s3_records(event):
         return []
     if isinstance(event.get("Records"), list):
         return event["Records"]
-    # Sometimes MiniStack sends the S3 event directly as a single record
+
     if "s3" in event:
         return [event]
     return []
