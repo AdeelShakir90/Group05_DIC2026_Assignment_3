@@ -1,0 +1,3 @@
+source /c/Users/kenok/anaconda3/Scripts/activate
+
+cd Documents/GitHub/TU/data-intensive-computing/Group05_DIC2026_Assignment_3/src/
